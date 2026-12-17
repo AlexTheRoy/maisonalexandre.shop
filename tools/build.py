@@ -58,7 +58,7 @@ body = body.replace(m.group(0), new)
 body = body.replace(' data-picture-slot', '')
 BLOBS = {'b1ed758ee17671e01d9c23be05288aa4': 'about','32d1f1d4e3eff14c02b75c78bd2769e8': 'scarf-crimson',
          '537049c2414524591e1397dd5b1038fc': 'scarf-navy', '15c44de9ee9f107f736b686cebe4e9a7': 'scarf-marigold',
-         '86b8821e0c6817e621704a94a4f9cb26': 'winter-2026', 'd869c0c148b779debf343bbe4a0d79fb': 'logo'}
+         'b1a10e4b7b84fc5d90f177f1d9418f2d': 'winter-2026', 'd869c0c148b779debf343bbe4a0d79fb': 'logo'}
 for k, v in BLOBS.items():
     body = body.replace('/_blob/' + k, 'img/' + v + '.avif')
 assert '/_blob/' not in body
