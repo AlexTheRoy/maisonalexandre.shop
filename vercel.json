@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "lushlootco.com" }],
+      "destination": "https://maisonalexandre.shop/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.lushlootco.com" }],
+      "destination": "https://maisonalexandre.shop/:path*",
+      "permanent": false
+    }
+  ]
+}

@@ -21,6 +21,7 @@ Open `index.html` in a browser. No install step.
 
 - Build command: `node build.mjs`
 - Output directory: `public`
+- `vercel.json` sends visitors from lushlootco.com to maisonalexandre.shop
 
 ## Checkout
 
