@@ -59,9 +59,9 @@ body = body.replace(' data-picture-slot', '')
 _shot = '<section id="shop" class="pad g2" style="display: grid; gap: 28px 48px; align-items: start; padding-bottom: 80px">\n<div>'
 assert body.count(_shot) == 1, 'photo column not found'
 body = body.replace(_shot, _shot[:-5] + '<div id="shot" style="scroll-margin-top: 12px">')
-BLOBS = {'b1ed758ee17671e01d9c23be05288aa4': 'about','32d1f1d4e3eff14c02b75c78bd2769e8': 'scarf-crimson',
+BLOBS = {'1a772cfcc4d86825d8e1ffa435f113e5': 'about','32d1f1d4e3eff14c02b75c78bd2769e8': 'scarf-crimson',
          '537049c2414524591e1397dd5b1038fc': 'scarf-navy', '15c44de9ee9f107f736b686cebe4e9a7': 'scarf-marigold',
-         'b1a10e4b7b84fc5d90f177f1d9418f2d': 'winter-2026', 'd869c0c148b779debf343bbe4a0d79fb': 'logo'}
+         'c03d9ddb45afa2ac3be7807ab46296d2': 'winter-2026', 'd869c0c148b779debf343bbe4a0d79fb': 'logo'}
 for k, v in BLOBS.items():
     body = body.replace('/_blob/' + k, 'img/' + v + '.avif')
 assert '/_blob/' not in body
