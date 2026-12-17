@@ -1,15 +1,27 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [{ "type": "host", "value": "lushlootco.com" }],
-      "destination": "https://maisonalexandre.shop/:path*",
+      "destination": "https://maisonalexandre.shop/",
       "permanent": false
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "lushlootco.com" }],
+      "destination": "https://maisonalexandre.shop/$1",
+      "permanent": false
+    },
+    {
+      "source": "/",
       "has": [{ "type": "host", "value": "www.lushlootco.com" }],
-      "destination": "https://maisonalexandre.shop/:path*",
+      "destination": "https://maisonalexandre.shop/",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.lushlootco.com" }],
+      "destination": "https://maisonalexandre.shop/$1",
       "permanent": false
     }
   ]
