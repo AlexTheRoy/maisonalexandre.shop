@@ -24,12 +24,16 @@ Open `index.html` in a browser. No install step.
 
 ## Checkout
 
-The selector caps an order at 3 scarves. The Checkout button stays off until
-checkout links are supplied. To switch it on, rebuild with a map of
-`crimson-navy-marigold` quantities to checkout URLs:
+Checkout runs on Stripe payment links in the Maison Alexandre Stripe account.
+The selector caps an order at 3 scarves, and `checkout-links.json` maps each
+allowed mix (`crimson-navy-marigold` quantities, 19 in all) to its link.
+Each link charges $69 per scarf with shipping included, ships to US addresses
+only, and has Stripe Tax switched on.
+
+To change the links, edit `checkout-links.json` and rebuild:
 
 ```
-BUY_LINKS='{"1-0-0":"https://...","1-1-1":"https://..."}' python3 tools/build.py design/Main.dc.html index.html
+python3 tools/build.py design/Main.dc.html index.html
 ```
 
 ## Notes

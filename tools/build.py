@@ -1,14 +1,21 @@
 """Turn the design file (Main.dc.html) into the static public page.
 
 usage: python3 build.py <Main.dc.html> <out index.html>
-env BUY_LINKS: JSON map of "crimson-navy-marigold" quantities to a checkout URL,
-e.g. {"1-0-0": "https://...", "1-1-1": "https://..."}. Empty: checkout stays off.
+Checkout links: checkout-links.json in the repo root maps "crimson-navy-marigold"
+quantities to a checkout URL, e.g. {"1-0-0": "https://...", "1-1-1": "https://..."}.
+env BUY_LINKS (same JSON) overrides it. No links: checkout stays off.
 """
 import re, sys, json, hashlib, os
 
 src = open(sys.argv[1], encoding='utf-8').read()
 out_path = sys.argv[2]
-LINKS = json.loads(os.environ.get('BUY_LINKS', '{}'))
+_links_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'checkout-links.json')
+if os.environ.get('BUY_LINKS'):
+    LINKS = json.loads(os.environ['BUY_LINKS'])
+elif os.path.exists(_links_file):
+    LINKS = json.load(open(_links_file))
+else:
+    LINKS = {}
 
 body = src.split('<x-dc>', 1)[1].split('</x-dc>', 1)[0]
 helmet = body.split('<helmet>', 1)[1].split('</helmet>', 1)[0].strip()

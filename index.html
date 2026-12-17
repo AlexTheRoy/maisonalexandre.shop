@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1D4B
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #E3E7E2; padding-top: 18px">
 <p id="order-summary" role="status" style="margin: 0; font-size: 17px; font-weight: 500">Choose up to 3 scarves</p>
-<button id="checkout" type="button" disabled style="min-height: 52px; border: 1px solid #17201B; background: #17201B; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.45; cursor: default">Checkout opens soon</button>
+<button id="checkout" type="button" disabled style="opacity: 0.35; min-height: 52px; border: 1px solid #17201B; background: #17201B; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Checkout</button>
 <p style="margin: 0; font-size: 14px; color: #4F5852">Up to 3 scarves per order. Supplies are limited.</p>
 </div>
 </div>
@@ -150,7 +150,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1D4B
 </div>
 <script>
 (function () {
-  var MAX = 3, PRICE = 69, LINKS = {};
+  var MAX = 3, PRICE = 69, LINKS = {"0-0-1": "https://buy.stripe.com/14A6oG7Z8fJZ8hN39l8bS02", "0-0-2": "https://buy.stripe.com/9B66oGbbkapF8hNeS38bS05", "0-0-3": "https://buy.stripe.com/6oUbJ01AKgO3cy3fW78bS0b", "0-1-0": "https://buy.stripe.com/aFafZgdjs9lBdC75ht8bS01", "0-1-1": "https://buy.stripe.com/bJe14mcfo41hfKf11d8bS08", "0-1-2": "https://buy.stripe.com/14A8wO5R0apFeGb25h8bS0h", "0-2-0": "https://buy.stripe.com/14A14m6V4gO31TpdNZ8bS04", "0-2-1": "https://buy.stripe.com/4gMdR8bbkapFfKfdNZ8bS0f", "0-3-0": "https://buy.stripe.com/6oUdR8frA0P5cy38tF8bS0a", "1-0-0": "https://buy.stripe.com/9B66oG0wGapF2XteS38bS00", "1-0-1": "https://buy.stripe.com/fZu5kC0wG7dt8hNcJV8bS07", "1-0-2": "https://buy.stripe.com/8x23cufrAbtJ1Tp25h8bS0g", "1-1-0": "https://buy.stripe.com/4gM14mbbk69pdC7fW78bS06", "1-1-1": "https://buy.stripe.com/eVqdR84MWdBR0PlbFR8bS0i", "1-2-0": "https://buy.stripe.com/bJe5kC1AKdBR1TpfW78bS0e", "2-0-0": "https://buy.stripe.com/eVq5kCcfocxN69FaBN8bS03", "2-0-1": "https://buy.stripe.com/8x27sK93c41h8hNbFR8bS0d", "2-1-0": "https://buy.stripe.com/dRm3cu3IS7dtcy3cJV8bS0c", "3-0-0": "https://buy.stripe.com/28EaEW2EOfJZgOj8tF8bS09"};
   var q = { Crimson: 0, Navy: 0, Marigold: 0 }, view = 'All';
   var hasLinks = Object.keys(LINKS).length > 0;
   function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
