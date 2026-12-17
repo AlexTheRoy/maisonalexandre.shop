@@ -6,6 +6,7 @@
 <title>Maison Alexandre</title>
 <meta name="description" content="Maison Alexandre. Seasonal Drops: one new accessory every season.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#17201B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,6 +15,7 @@ body{margin:0;background:#fff}
 a{color:#17201B}a:hover{color:#1D4B36}
 button{font-family:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1D4B36;outline-offset:2px}
+.tap{position:relative}.tap::after{content:"";position:absolute;inset:-13px 0}
 .pad{padding-inline:48px}
 .hdr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -25,7 +27,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1D4B
 <body>
 <div id="top" style="font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; color: #17201B; background: #FFFFFF; font-size: 16px; line-height: 1.5">
 
-<div class="pad" style="background: #17201B; color: #FFFFFF; text-align: center; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 11px; padding-bottom: 11px">A new accessory every season. <a href="#list" style="color: #FFFFFF">Get the next drop first</a></div>
+<div class="pad" style="background: #17201B; color: #FFFFFF; text-align: center; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 11px; padding-bottom: 11px; text-wrap: balance"><span style="white-space: nowrap">A new accessory every season.</span> <a class="tap" href="#list" style="color: #FFFFFF; white-space: nowrap">Get the next drop first</a></div>
 
 <header class="pad hdr" style="display: grid; align-items: center; gap: 4px 24px; padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #E3E7E2">
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">
@@ -45,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1D4B
 </section>
 
 <section id="shop" class="pad g2" style="display: grid; gap: 28px 48px; align-items: start; padding-bottom: 80px">
-<div>
+<div id="shot" style="scroll-margin-top: 12px">
 <div data-view="All" style="display: contents">
 <img src="img/winter-2026.avif" alt="Three models wearing the Maison Alexandre Stripe Scarf in Marigold, Navy and Crimson" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
 </div>
@@ -62,7 +64,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1D4B
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #B3124F">The Winter 2026 accessory</p>
-<h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1">Maison Alexandre Stripe Scarf</h2>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', 'Didot', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; text-wrap: balance">Maison Alexandre Stripe Scarf</h2>
 <p style="margin: 0; font-size: 18px">$69 each <span style="color: #4F5852">Shipping included</span></p>
 </div>
 <p style="margin: 0; font-size: 17px; color: #4F5852; max-width: 30em">Choose one color or mix all three. Tap a photo to see that color up close.</p>
@@ -178,7 +180,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1D4B
     if (d > 0) view = name;
     render();
   }
-  all('[data-show]').forEach(function (b) { b.addEventListener('click', function () { view = b.getAttribute('data-show'); render(); }); });
+  all('[data-show]').forEach(function (b) { b.addEventListener('click', function () {
+    view = b.getAttribute('data-show'); render();
+    // on a phone the large photo sits above the list, so bring it into view
+    var shot = document.getElementById('shot');
+    if (shot && window.matchMedia('(max-width: 900px)').matches) {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      shot.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    }
+  }); });
   all('[data-inc]').forEach(function (b) { b.addEventListener('click', function () { step(b.getAttribute('data-inc'), 1); }); });
   all('[data-dec]').forEach(function (b) { b.addEventListener('click', function () { step(b.getAttribute('data-dec'), -1); }); });
   all('[data-each]').forEach(function (b) { b.addEventListener('click', function () { q = { Crimson: 1, Navy: 1, Marigold: 1 }; view = 'All'; render(); }); });
